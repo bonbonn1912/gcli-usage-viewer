@@ -1,0 +1,325 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #fff;
+  --text: #161b21;
+  --muted: #616b78;
+  --border: #e0e4e9;
+  --rule: #eaecef;
+  --track: #dce3e5;
+  --subtle: #f2f4f6;
+  --green: #009a74;
+  --deep: #00775b;
+  --mint: #4cd5ac;
+  --comparison: #657f91;
+  --shadow: 0 1px 3px #17242c08, 0 1px 1px #17242c04;
+  --small: 8px;
+  --radius: 14px;
+  --pad: 24px;
+  --gap: 20px;
+  --micro: .75rem;
+  --ui: .8125rem;
+  --body: .875rem;
+  --title: 1.0625rem;
+  font: 400 100%/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #101214;
+  --panel: #191c1f;
+  --text: #f0f3f5;
+  --muted: #a4acb5;
+  --border: #303438;
+  --rule: #2b2f33;
+  --track: #374145;
+  --subtle: #24292c;
+  --green: #37cfa3;
+  --deep: #53dcb5;
+  --mint: #0c9474;
+  --comparison: #96acbd;
+  --shadow: none;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, dl, dd { margin: 0 }
+body { color: var(--text); background: var(--bg); font-size: var(--body) }
+button, select, input, summary { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+button, summary, select, .sortable, .check, [type=checkbox] { cursor: pointer; transition: background-color .15s, color .15s, border-color .15s }
+summary { list-style: none }
+summary::-webkit-details-marker { display:none }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px }
+button:active:not(:disabled), .btn:active { opacity: .7 }
+[hidden], [data-theme=dark] .icon-moon, [data-theme=light] .icon-sun { display: none !important }
+svg { display: block; flex-shrink: 0 }
+.icon, .icon-btn svg { width: 17px; height: 17px }
+.wrap { width: min(1184px, 92%); margin-inline: auto }
+header { background: var(--panel); border-bottom: 1px solid var(--border) }
+.top, .brand, nav, nav button, .heading, .actions, .controls, .btn, .icon-btn, .row, .label, #legend, #legend span, .chartHead, .section-head, dt, dl > div, .check, .metric, .notice, .tt-row, #pricingDetails summary {
+  display: flex; align-items: center; gap: 8px;
+}
+.top { min-height: 68px; gap: 48px }
+.brand { font-size: 1.1875rem; font-weight: 650; letter-spacing: -.035em; white-space: nowrap }
+nav { align-self: stretch; gap: 28px }
+nav button { align-self: stretch; font-weight: 500; color: var(--muted); position: relative; letter-spacing: -.01em }
+nav button:hover, .icon-btn:hover, .sortable:hover, .sorted, #info:hover { color: var(--text) }
+nav button[aria-current] { color: var(--deep); font-weight: 600 }
+nav button[aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--green) }
+.actions { margin-left: auto; gap: 16px }
+.btn, .icon-btn { justify-content: center; border-radius: var(--small); height: 36px; font-size: var(--ui); font-weight: 500 }
+.icon-btn { width: 36px; color: var(--muted) }
+.icon-btn svg { width: 20px; height: 20px }
+.btn, .search, .menu select, [type=date] {
+  background: var(--panel); padding: 0 12px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); white-space: nowrap;
+}
+.btn .icon { color: var(--muted) }
+.btn:hover, .popover[open] summary, .search:hover, .menu select:hover, [type=date]:hover { border-color: var(--comparison) }
+.icon-btn:hover, .segmented, tr:hover td { background: var(--subtle) }
+.primary { background: var(--text); color: var(--panel) }
+.link-btn { font-weight: 500; color: var(--deep); font-size: var(--ui) }
+.link-btn:hover { text-decoration: underline }
+.heading, .row, .section-head, .chartHead, dl > div, .tt-row, #pricingDetails summary { justify-content: space-between }
+.heading { margin: 36px 0 var(--pad) }
+h1 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -.04em; font-weight: 650 }
+h2 { font-size: var(--title); letter-spacing: -.025em; font-weight: 600; line-height: 1.35 }
+.controls { gap: 12px; position: relative }
+.popover { position: relative }
+.menu, #help, .tooltip {
+  position: absolute; z-index: 3; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; font-size: var(--ui); box-shadow: 0 6px 24px #101f3321;
+}
+.menu { right: 0; top: calc(100% + 8px); display: grid; width: min(300px,92vw); gap: 16px }
+.menu label { min-width: 0; font-weight: 500 }
+.search, .menu select, [type=date] { height: 36px; border-radius: var(--small); font-size: var(--ui); font-weight: 400; min-width: 0 }
+.menu select, [type=date] { display: block; width: 100%; margin-top: 4px }
+#dates .icon:last-child, .metric .icon { width: 14px }
+.check input { margin: 0; width: 16px; height: 16px; accent-color: var(--deep) }
+#filterCount { color: var(--deep); font-weight: 600 }
+.notice { padding-bottom: 16px; color: var(--muted); flex-wrap: wrap; font-size: var(--ui); overflow-wrap: anywhere }
+.dashboard { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr); gap: var(--gap) }
+.panel { background: var(--panel); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); min-width: 0 }
+.trend, .cache { display: flex; flex-direction: column; padding: var(--pad) }
+.trend { padding-bottom: 0 }
+.chartHead { align-items: flex-start }
+.metric { position: relative; width: max-content; color: var(--muted); font-weight: 500 }
+.metric:hover { color: var(--text) }
+.metric select { appearance: none; padding-right: 20px; width: 100%; letter-spacing: -.01em }
+.metric svg { pointer-events: none; position: absolute; right: 0 }
+select option { background: var(--panel); color: var(--text) }
+#amount { font-size: clamp(1.75rem, 3.2vw, 2.5rem); letter-spacing: -.045em; font-weight: 600; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere }
+.segmented { display: inline-flex; padding: 3px; border-radius: 9px }
+.segmented button { padding: 6px 14px; border-radius: 6px; font-size: var(--ui); line-height: 18px; color: var(--muted); font-weight: 500 }
+.segmented button:hover { color: var(--text) }
+.segmented .active { background: var(--panel); color: var(--text); box-shadow: 0 1px 4px #151c2621, 0 0 0 1px #18202b08 }
+#chart { margin: 20px 0 12px; min-height: 212px; position: relative; flex: 1; display: grid; place-items: center }
+#chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: pan-y }
+#chart text { fill: var(--muted); font-size: var(--micro) }
+#legend { justify-content: center; font-size: var(--ui); color: var(--muted); gap: 24px; min-height: 20px; margin-bottom: 20px }
+#legend i { width: 20px; border-top: 3px solid var(--green); border-radius: 2px }
+#legend span + span i { border-radius: 0; border-top: 2px dashed var(--comparison) }
+.stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; border-top: 1px solid var(--rule); padding: 20px 0 }
+.stats > div + div { border-left: 1px solid var(--rule); padding-left: clamp(16px,2.4vw,36px) }
+.label { color: var(--muted); font-size: var(--ui); gap: 6px; font-weight: 500; letter-spacing: -.01em }
+.stats strong { display: block; font-size: 1.375rem; letter-spacing: -.035em; margin-top: 4px; line-height: 1.3; font-weight: 600 }
+.cache { position: relative }
+.cache h2 { display: flex; align-items: center; gap: 8px }
+#info { color: var(--muted); padding: 8px; margin: -8px }
+#help { top: 56px; left: 16px; right: 16px; line-height: 1.55 }
+.gauge { position: relative; display: grid; place-items: center; flex: 1; margin: 16px 0 }
+#ring { width: min(100%, 208px) }
+.gauge div { position: absolute; text-align: center; font-size: var(--ui); color: var(--muted); font-weight: 500 }
+.gauge strong { display: block; color: var(--text); font-size: 1.875rem; letter-spacing: -.04em; font-weight: 600 }
+dl { display: grid; gap: 14px }
+dt { color: var(--muted) }
+dd { font-weight: 550; letter-spacing: -.015em }
+.swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--track) }
+.hit { background: var(--green) }
+dl > div:last-child { padding-top: 16px; border-top: 1px solid var(--rule) }
+#saved { color: var(--deep); font-weight: 600 }
+.tooltip { display: none; position: fixed; pointer-events: none; width: min(264px, 96vw) }
+.tooltip.visible { display: grid; gap: 4px }
+.tt-title { font-weight: 600; margin-bottom: 4px }
+.tt-row span:first-child, .dim, .muted, .sub-line, .count, .tag, footer, .empty { color: var(--muted) }
+.tt-sep { border-top: 1px solid var(--rule); margin: 4px 0 }
+.breakdown, #pricingDetails { margin-top: var(--gap) }
+.breakdown, #sessions { overflow: hidden }
+#turns { margin-right: var(--pad); font-size: var(--ui) }
+.breakdown h2, .section-head, #pricingDetails summary { padding: 20px var(--pad) }
+.table-scroll { overflow: auto }
+table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: left; font-size: var(--ui); white-space: nowrap }
+th, td { padding: 14px 12px; border-top: 1px solid var(--rule); background: var(--panel) }
+th { background: var(--bg); color: var(--muted); font-weight: 500; font-size: var(--micro); padding-block: 11px }
+.panel.table-scroll th { border-top: none }
+:is(th,td):first-child { padding-left: var(--pad); position: sticky; left: 0; z-index: 1 }
+:is(th,td):last-child { padding-right: var(--pad) }
+.num, .breakdown :is(th,td):not(:first-child) { text-align: right }
+.breakdown td:first-child { font-weight: 500 }
+tfoot td, .strong { font-weight: 600 }
+tfoot td { background: var(--bg) }
+.meter { display: inline-block; background: var(--subtle); width: 100px; height: 6px; margin-left: 16px; border-radius: 4px; vertical-align: middle; overflow: hidden }
+.meter span { display: block; height: 100%; background: var(--green); border-radius: inherit }
+.tag, .sub-line { font-size: var(--micro) }
+.tag, .sort-ind:not(:empty) { margin-left: 6px }
+.prompt-cell, .sub-line, #sessions td:nth-child(3), #projects td:first-child, #models td:first-child { max-width: min(320px, 54vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.empty, .table-foot { text-align: center; padding: var(--pad) }
+#pricingDetails summary { font-weight: 550 }
+#pricingDetails[open] .chev { transform: rotate(90deg) }
+.details-body { padding: 0 var(--pad) var(--pad); font-size: var(--ui) }
+.details-body p:not(:first-child) { margin-top: var(--pad) }
+.details-body p { margin-bottom: 12px; line-height: 1.65 }
+pre { background: var(--bg); overflow: auto; padding: 16px; border-radius: var(--small) }
+footer { margin: var(--pad) 0 36px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--micro); overflow-wrap: anywhere }
+@media (max-width: 1020px) {
+  :root { --pad: 20px; --gap: 16px }
+  .top { gap: 28px }
+  nav { gap: 20px }
+  .actions { gap: 8px }
+  .stats .icon, #export span { display: none }
+  #export { padding: 0; width: 36px }
+  .stats > div + div { padding-left: 16px }
+  .stats strong { font-size: 1.125rem }
+  .dashboard { grid-template-columns: minmax(0, 1fr) 284px }
+  .stats { grid-template-columns: 1.45fr 1fr 1fr 1.1fr }
+  .segmented button { padding-inline: 10px }
+}
+@media (max-width: 850px) {
+  .dashboard { grid-template-columns: minmax(0,1fr) }
+  .cache { display: grid; grid-template-columns: 38% 1fr; align-items: center; column-gap: var(--pad) }
+  .cache h2 { grid-column: 1/-1 }
+  .gauge { margin: 8px 0 0 }
+  #ring { width: min(100%, 162px) }
+  .gauge strong { font-size: 1.5rem }
+  .top { flex-wrap: wrap; gap: 0; padding-top: 12px }
+  nav { order: 3; width: 100%; min-height: 50px }
+  .heading { margin: 24px 0 20px }
+  .stats .icon { display: block }
+}
+@media (max-width: 620px) {
+  :root { --pad: 16px; --gap: 12px }
+  .wrap { width: calc(100% - 32px) }
+  nav { justify-content: space-between; gap: 4px }
+  nav button { font-size: var(--ui) }
+  nav .icon { display: none }
+  .heading, .section-head { flex-direction: column; align-items: stretch; gap: 16px }
+  h1 { font-size: 1.625rem }
+  .controls { justify-content: space-between; gap: 6px }
+  .popover { position: static }
+  #dates .menu { right: auto; left: 0 }
+  .btn { padding-inline: 10px; gap: 6px }
+  .chartHead { flex-wrap: wrap; gap: 12px }
+  .chartHead > div { max-width: 100% }
+  .segmented button { padding-inline: 8px; font-size: var(--micro) }
+  #chart { min-height: 180px }
+  #legend { font-size: var(--micro); gap: 12px }
+  .stats { grid-template-columns: 1fr 1fr; gap: 16px 0; padding-block: 16px }
+  .stats > div:nth-child(3) { border: 0; padding: 0 }
+  .label { font-size: var(--micro) }
+  .cache { grid-template-columns: 36% 1fr; font-size: var(--micro); row-gap: 12px; column-gap: 12px }
+  .gauge div { font-size: .6875rem }
+  .gauge strong { font-size: clamp(1rem, 4.5vw, 1.375rem) }
+  dl { gap: 8px }
+  dl > div:last-child { padding-top: 8px }
+  dt { gap: 4px }
+  .swatch { width: 7px; height: 7px }
+  .breakdown h2, #pricingDetails summary { padding-block: 16px }
+  .meter { display: none }
+  .details-body { padding-inline: 12px }
+  .breakdown td, .breakdown th { padding-inline: 10px }
+  .breakdown :is(th,td):first-child { padding-left: var(--pad) }
+}
+@media (max-width: 380px) {
+  .cache { display: flex; align-items: stretch }
+  .gauge strong { font-size: 1.375rem }
+  .controls { flex-wrap: wrap }
+  #dates .icon:last-child { display: none }
+}
+@media (pointer: coarse) {
+  .btn, .icon-btn, .search, .menu select, [type=date], .link-btn, .check { min-height: 44px }
+  .segmented button, .metric select { min-height: 38px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.single { display: grid; width: 100%; gap: 12px; font-size: var(--ui) }
+.single .row span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted) }
+.single .meter { display: block; width: 100%; margin: 6px 0 0 }
+#periodList { display: none }
+@media (max-width: 760px) {
+  #periodList { display: block; font-size: var(--ui) }
+  .breakdown .table-scroll, #periodList .tt-title, #periodList .tt-title + .tt-row { display: none }
+  #periodList details { padding-inline: var(--pad); border-top: 1px solid var(--rule) }
+  #periodList summary { display: flex; padding-block: 16px; align-items: center; gap: 8px }
+  #periodList summary span { flex: 1 }
+  #periodList summary::after { content: ''; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: 0 4px 3px }
+  #periodList details[open] summary::after { transform: rotate(225deg); margin-top: 6px }
+  #periodList details[open] { background: var(--bg); padding-bottom: 12px }
+  #periodList .tt-row { padding-block: 3px }
+}
+
+/* Calendar navigation and daily bars */
+#calendarNav, .compareControls { display: flex; align-items: center; gap: 8px }
+#calendarNav { justify-content: center; font-size: var(--ui); font-weight: 500; margin: 8px 0 -8px }
+#calendarPeriod { text-align: center; font-size: var(--micro); min-width: 120px; max-width: calc(100% - 88px); text-overflow: ellipsis }
+#prevPeriod svg { transform: rotate(90deg) }
+#nextPeriod svg { transform: rotate(-90deg) }
+#legend.bars i { width: 10px; height: 10px; background: var(--green); border: none; border-radius: 3px }
+#legend.bars span + span i { background: var(--comparison); border: none }
+#calendarNav button:disabled { opacity: .3; background: none }
+
+/* Model comparison */
+.comparisonSummary .section-head, .comparisonTable .section-head { flex-wrap: wrap }
+#comparisonVolume { font-size: var(--ui); margin-top: 6px }
+.compareControls { position: relative; flex-wrap: wrap }
+.compareControls label.btn { position: relative; padding: 0 }
+#comparePeriod { appearance: none; padding: 0 36px 0 12px; height: 100%; max-width: 260px; text-overflow: ellipsis }
+.compareControls label.btn svg { position: absolute; right: 12px; width: 14px; pointer-events: none }
+#targetOptions { display: grid; gap: 12px; max-height: 340px; overflow: auto; padding: 6px }
+#targetCount, .saving { color: var(--deep); font-weight: 600 }
+#ranking { padding: 0 var(--pad) 8px }
+.priceRow { display: grid; grid-template-columns: minmax(180px, 22%) 1fr 100px 110px; gap: 16px; align-items: center; padding: 10px 0; font-size: var(--body) }
+.priceRow span:first-child { overflow-wrap: anywhere; font-weight: 500 }
+.priceRow strong, .priceRow span:last-child { text-align: right }
+.priceRow strong { font-weight: 600 }
+.priceRow span:last-child { font-size: var(--ui) }
+.priceTrack { height: 12px; border-radius: 4px; background: var(--subtle) }
+.priceTrack i { display: block; height: 100%; background: var(--green); border-radius: inherit }
+.reference { padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1px solid var(--rule) }
+.reference .priceTrack i { background: var(--comparison) }
+.assumptions { padding: 12px var(--pad) var(--pad); font-size: var(--ui); line-height: 1.6 }
+.comparisonTable { margin-top: var(--gap); overflow: hidden }
+#costTable :is(th,td):not(:first-child) { text-align: right }
+#costTable .chosen td { background: var(--subtle) }
+#costTable .link-btn { font-size: inherit; text-align: left }
+@media (min-width: 851px) and (max-width: 1080px) {
+  .top { gap: 20px }
+  nav { gap: 18px }
+  nav .icon { display: none }
+}
+@media (max-width: 760px) {
+  nav { overflow-x: auto; max-width: 100%; gap: 8px; scrollbar-width: thin }
+  nav button { white-space: nowrap; font-size: var(--micro) }
+  nav .icon { display: none }
+  nav button[aria-current]::after { bottom: 0 }
+  .priceRow { grid-template-columns: 1fr auto auto; gap: 8px 12px; font-size: var(--ui) }
+  .priceTrack { grid-area: 2 / 1 / 3 / -1; height: 8px }
+  .priceRow span:last-child { min-width: 64px; font-size: var(--micro) }
+  .compareControls { justify-content: space-between }
+  #comparePeriod { max-width: min(44vw, 240px); font-size: var(--micro) }
+  #targets { position: static }
+  #targets .menu { max-width: 100% }
+  .comparisonTable .section-head { flex-direction: row; align-items: center }
+  #costTable :is(td,th):first-child { max-width: 38vw; white-space: normal }
+  #costTable .link-btn { white-space: normal }
+  .assumptions { font-size: var(--micro) }
+  #targetOptions { gap: 0 }
+  #targetOptions label { min-height: 38px }
+}
+
+#currencyCode { font-size: var(--ui) }
+@media (max-width: 760px) {
+  .comparisonSummary .section-head { flex-direction: column; align-items: stretch }
+  .compareControls .segmented { width: 100% }
+  .compareControls .segmented button { flex: 1 }
+  .compareControls label.btn { flex: 1; min-width: 0 }
+  #comparePeriod { width: 100%; max-width: 100% }
+}
